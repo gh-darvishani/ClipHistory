@@ -4,6 +4,8 @@ A tiny clipboard history manager for macOS. It remembers the last **100 things y
 
 No dock icon, no window in your way — just a menu bar icon and a search panel that appears when you need it. Written in plain Swift + AppKit, a single source file, no dependencies, no analytics, no network access at all.
 
+![The ClipHistory picker: a search field above a list of recently copied texts, each row numbered with its ⌘-shortcut and showing its length and time](docs/screenshot.png)
+
 ---
 
 ## Features
