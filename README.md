@@ -123,7 +123,7 @@ launchctl bootout gui/$(id -u)/dev.webhead.cliphistory        # stop until next 
 
 A plain JSON array of `{ text, date }`, newest first, capped at 100 entries. It is **not encrypted** — treat it like any other unencrypted file in your home directory. Nothing is ever sent anywhere; the app makes no network requests.
 
-Clear it any time from the menu bar → **پاک کردن تاریخچه** (Clear history), or just delete the file.
+Clear it any time from the menu bar → **Clear History**, or just delete the file.
 
 ---
 
@@ -148,7 +148,7 @@ The whole thing is about 525 lines in [`Sources/main.swift`](Sources/main.swift)
 - **Formatting is dropped.** Entries are stored and pasted as plain text.
 - **Not notarized.** Ad-hoc signed only, so the first launch needs the Gatekeeper workaround above.
 - **Fixed hotkey.** <kbd>⌘</kbd><kbd>⇧</kbd><kbd>V</kbd> is hardcoded; changing it means editing `main.swift` and rebuilding.
-- **Menu bar labels are in Persian.** The UI strings are not localized yet.
+- **English only.** Strings are hardcoded in `main.swift` rather than localized.
 - **Polling costs a wakeup every 0.4s.** Negligible in practice, but it is not a zero-cost background app.
 
 ---

@@ -136,7 +136,7 @@ final class PickerController: NSWindowController, NSTableViewDataSource, NSTable
     private let searchField = NSTextField()
     private let tableView = NSTableView()
     private let scrollView = NSScrollView()
-    private let emptyLabel = NSTextField(labelWithString: "چیزی پیدا نشد")
+    private let emptyLabel = NSTextField(labelWithString: "No matches")
     private var keyMonitor: Any?
 
     init(store: HistoryStore, onPick: @escaping (String) -> Void) {
@@ -173,7 +173,7 @@ final class PickerController: NSWindowController, NSTableViewDataSource, NSTable
         effect.translatesAutoresizingMaskIntoConstraints = false
         panel.contentView = effect
 
-        searchField.placeholderString = "جستجو در تاریخچه…  (↑↓ حرکت، Enter انتخاب، Esc بستن)"
+        searchField.placeholderString = "Search history…   ↑↓ move · Enter paste · Esc close"
         searchField.font = .systemFont(ofSize: 15)
         searchField.isBordered = false
         searchField.drawsBackground = false
@@ -403,8 +403,9 @@ final class RowView: NSTableCellView {
 
         let lines = item.text.components(separatedBy: "\n").count
         let chars = item.text.count
-        let extra = lines > 1 ? "\(lines) خط · " : ""
-        meta.stringValue = "\(extra)\(chars) کاراکتر · " + RowView.formatter.string(from: item.date)
+        let extra = lines > 1 ? "\(lines) lines · " : ""
+        let unit = chars == 1 ? "char" : "chars"
+        meta.stringValue = "\(extra)\(chars) \(unit) · " + RowView.formatter.string(from: item.date)
         meta.alignment = .right
     }
 }
@@ -442,15 +443,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                                    accessibilityDescription: "Clipboard History")
         }
         let menu = NSMenu()
-        menu.addItem(withTitle: "نمایش تاریخچه  (⌘⇧V)", action: #selector(togglePicker), keyEquivalent: "")
+        menu.addItem(withTitle: "Show History  (⌘⇧V)", action: #selector(togglePicker), keyEquivalent: "")
             .target = self
         menu.addItem(.separator())
-        menu.addItem(withTitle: "پاک کردن تاریخچه", action: #selector(clearHistory), keyEquivalent: "")
+        menu.addItem(withTitle: "Clear History", action: #selector(clearHistory), keyEquivalent: "")
             .target = self
-        menu.addItem(withTitle: "دسترسی Accessibility…", action: #selector(openAccessibilityPrefs), keyEquivalent: "")
+        menu.addItem(withTitle: "Accessibility Access…", action: #selector(openAccessibilityPrefs), keyEquivalent: "")
             .target = self
         menu.addItem(.separator())
-        menu.addItem(withTitle: "خروج", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: "Quit ClipHistory", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         statusItem.menu = menu
     }
 
@@ -477,15 +478,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let trusted = AXIsProcessTrustedWithOptions([key: true] as CFDictionary)
         if !trusted {
             let alert = NSAlert()
-            alert.messageText = "دسترسی Accessibility لازم است"
+            alert.messageText = "Accessibility permission needed"
             alert.informativeText = """
-            برای اینکه متن انتخاب‌شده به‌صورت خودکار Paste شود، ClipHistory باید در \
-            System Settings → Privacy & Security → Accessibility فعال باشد.
+            To paste the entry you pick, ClipHistory needs to be enabled under \
+            System Settings → Privacy & Security → Accessibility.
 
-            بدون این دسترسی، متن فقط در کلیپ‌بورد قرار می‌گیرد و باید خودتان ⌘V بزنید.
+            Without it the text is still copied to the clipboard — you just press ⌘V yourself.
             """
-            alert.addButton(withTitle: "باز کردن تنظیمات")
-            alert.addButton(withTitle: "بعداً")
+            alert.addButton(withTitle: "Open Settings")
+            alert.addButton(withTitle: "Later")
             if alert.runModal() == .alertFirstButtonReturn { openAccessibilityPrefs() }
         }
     }
